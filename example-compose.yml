@@ -1,7 +1,7 @@
 services:
   maloja:
     # from dockerhub
-    image: "krateng/maloja:latest"
+    image: "krateng/maloja:py"
     # or built locally
     #build:
     #  context: .
