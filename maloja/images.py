@@ -12,7 +12,7 @@ import ipaddress
 import socket
 import random
 import base64
-import requests
+import requests_hardened
 import datauri
 import io
 from threading import Lock
@@ -146,13 +146,23 @@ def remove_image_from_cache(track_id=None,artist_id=None,album_id=None):
 			except:
 				pass
 
+downloader = requests_hardened.Manager(
+	requests_hardened.Config(
+		default_timeout=(6.15, 10),
+		never_redirect=True,
+		ip_filter_enable=True,
+		ip_filter_allow_loopback_ips=False,
+	)
+)
 
 def dl_image(url):
 	if not validate_safe_url(url):
+		# keep the additional check as defense in depth
 		log(f"Blocked SSRF attempt: {url}")
 		return None
 	try:
-		r = requests.get(url)
+		r = downloader.send_request("GET", url)
+		r.raise_for_status()
 		mime = r.headers.get('content-type') or 'image/jpg'
 		data = io.BytesIO(r.content).read()
 		#uri = datauri.DataURI.make(mime,charset='ascii',base64=True,data=data)
@@ -161,8 +171,8 @@ def dl_image(url):
 		with open(targetpath,'wb') as fd:
 			fd.write(data)
 		return os.path.join("/cacheimages",targetname)
-	except Exception:
-		log(f"Image {url} could not be downloaded for local caching")
+	except Exception as e:
+		log(f"Image {url} could not be downloaded for local caching: {e}")
 		return None
 
 def validate_safe_url(url):
