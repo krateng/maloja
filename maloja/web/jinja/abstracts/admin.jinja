@@ -38,11 +38,26 @@
 
 				</span>
 				<br/><br/>
+				<style>
+				div.deprecation_info {
+				    border: 2px solid orange;
+				    background-color: yellow;
+				    color: black;
+				    padding: 10px;
+				    font-weight: bold;
+				}
+				</style>
+				<div class="deprecation_info">
+                The maloja image on Dockerhub will eventually be replaced by a Rust rewrite. Make sure that your current install is pinned to the tag <i>py</i> or a version tag instead of <i>latest</i> to avoid accidental upgrade.
+                </div>
 
 			</td>
 		</tr>
 	</table>
 
+
+
 	{% block maincontent %}
+
 	{% endblock %}
 {% endblock %}

@@ -23,6 +23,12 @@ def print_header_info():
 	#print("#####")
 	print(col['yellow']("Maloja"),f"v{pkginfo.VERSION}")
 	print(pkginfo.HOMEPAGE)
+	print(
+		col['orange']("Please make sure your container is pinned to tag"),
+		col['lightblue']("py"),
+		col['orange']("or a version tag, not"),
+		col['lightblue']("latest"),
+	)
 	#print("#####")
 	print()
 
