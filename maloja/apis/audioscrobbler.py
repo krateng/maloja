@@ -2,6 +2,8 @@ from ._base import APIHandler
 from ._exceptions import *
 from .. import database
 from ._apikeys import apikeystore
+import secrets
+import string
 
 class Audioscrobbler(APIHandler):
 	__apiname__ = "Audioscrobbler"
@@ -41,12 +43,8 @@ class Audioscrobbler(APIHandler):
 		return keys.get("method")
 
 	def generate_key(self,client):
-		key = "".join(
-		    str(
-		        random.choice(
-		            list(range(10)) + list("abcdefghijklmnopqrstuvwxyz") +
-		            list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))) for _ in range(64))
-
+		alphabet = string.ascii_letters + string.digits
+		key = "".join(secrets.choice(alphabet) for _ in range(64))
 		self.mobile_sessions[key] = client
 		return key
 
