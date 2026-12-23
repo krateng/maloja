@@ -116,11 +116,13 @@ class AudioscrobblerLegacy(APIHandler):
 		# is minimal
 		if (expected_key, ts_int) in self.seen_tokens:
 			return False
-		else:
-			self.seen_tokens.add((expected_key, ts_int))
 
 		expected_token = md5(md5(expected_key) + ts)
-		return received_token == expected_token
+		if received_token == expected_token:
+			self.seen_tokens.add((expected_key, ts_int))
+			return True
+		else:
+			return False
 
 	def generate_key(self,client):
 		alphabet = string.ascii_letters + string.digits
